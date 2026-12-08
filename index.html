@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+JP:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=59">
+<link rel="stylesheet" href="style.css?v=110">
 <!-- Vercel Web Analytics -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -65,7 +65,6 @@
 
   <!-- ===== 2 悩み ===== -->
   <section class="sec pain fade" id="pain">
-    <p class="eyebrow">CHECK YOUR NOTES</p>
     <h2 class="h2 h2-one">あれ どこに書いたっけ</h2>
     <p class="lead">忙しいほど 仕事の情報は<br>手帳・LINE・メモへと<br><span class="pk">散らばって</span>いきます</p>
     <div class="pain-band">
@@ -78,36 +77,38 @@
         <li><span><u>やり忘れ</u>に</span><span>あとから気づく</span></li>
       </ul>
     </div>
-    <p class="pain-close">頑張っていないからではなく<br><em>しくみ</em>がないから散らばるんです</p>
+    <p class="pain-close">これずっと続けるの<br><em>しんどくないですか？</em></p>
   </section>
 
   <!-- ===== 3 共感 ===== -->
   <section class="sec care fade" id="care">
-    <p class="eyebrow">EVERY DAY</p>
-    <h2 class="h2 h2-big">記憶とメモで<br>なんとか回している</h2>
-    <p class="lead">今はなんとかなっている<br>でも それをずっと続けるのは<br><span class="pk">しんどくないですか</span></p>
-    <ol class="care-list">
-      <li class="care-item">
-        <figure class="care-photo"><img src="images/program-2.webp" width="298" height="254" alt="スマホと付箋とノート" loading="lazy"></figure>
-        <div class="care-text"><p class="tagline">LINEを何度も<br>さかのぼって<br>予約の日を探している</p></div>
+    <div class="care-card">
+      <p class="care-close">ひとりで抱えなくて大丈夫<br>そのしんどさを<br><span class="pk">90分で一緒にほどきます</span></p>
+    </div>
+  </section>
+
+  <!-- ===== こんな方におすすめ ===== -->
+  <section class="sec foryou fade" id="foryou">
+    <h2 class="h2">こんな方におすすめ</h2>
+    <ul class="fy-list">
+      <li>
+        <span class="fy-ic fy-ill"><img src="images/fy-solo.webp" width="480" height="480" alt="パソコンと電話で仕事をこなす女性のイラスト" loading="lazy"></span>
+        <p><i class="fy-check"></i><span>ひとりで<br>仕事を回している</span></p>
       </li>
-      <li class="care-item is-rev">
-        <figure class="care-photo"><img src="images/care-4.webp?v=2" width="354" height="219" alt="ノートに書き込む手" loading="lazy"></figure>
-        <div class="care-text"><p class="tagline">一日の終わりに<br>手帳を広げて<br>書き写している</p></div>
+      <li>
+        <span class="fy-ic fy-ill"><img src="images/fy-techo.webp" width="480" height="480" alt="手帳にやることを書き込む女性のイラスト" loading="lazy"></span>
+        <p><i class="fy-check"></i><span>手帳やメモで<br>管理している</span></p>
       </li>
-      <li class="care-item">
-        <figure class="care-photo"><img src="images/care-2.webp?v=2" width="354" height="219" alt="付箋が1枚貼られた卓上カレンダー" loading="lazy"></figure>
-        <div class="care-text"><p class="tagline">お客様の名前を聞いて<br>いつの予約だったか<br>すぐに出てこない</p></div>
+      <li>
+        <span class="fy-ic fy-ill"><img src="images/fy-notion.webp" width="480" height="480" alt="Notionの画面を見て考える女性のイラスト" loading="lazy"></span>
+        <p><i class="fy-check"></i><span>Notionが<br>気になっている</span></p>
       </li>
-    </ol>
-    <p class="care-close">ひとりで抱えなくて大丈夫<br>そのしんどさを<br><span class="pk">90分で一緒にほどきます</span></p>
+    </ul>
   </section>
 
   <!-- ===== 5 完成形 ===== -->
   <section class="sec demo fade" id="demo">
-    <p class="eyebrow">AFTER</p>
     <h2 class="h2">バラバラだった情報が<br>1つの流れでつながったら</h2>
-    <p class="lead">講座では<br>Notionでまとめた見本をお見せします<br><span class="small">※画面は説明用の見本です</span></p>
     <ol class="flow">
       <li><span class="flow-num">1</span><div class="flow-text"><h3>予約フォーム</h3><p><span>お客様が入力すると</span><br><span>予約リストに</span><span>自動で追加</span></p></div><img src="images/demo-1.webp" width="338" height="191" alt="予約フォームの画面のイラスト" loading="lazy"></li>
       <li><span class="flow-num">2</span><div class="flow-text"><h3>お客様のページ</h3><p><span>連絡先・過去の予約・</span><br><span>やりとりのメモが</span><span>1ページに</span></p></div><img src="images/demo-2.webp" width="338" height="178" alt="お客様のページの画面のイラスト" loading="lazy"></li>
@@ -133,9 +134,7 @@
 
   <!-- ===== 4 当日の内容 ===== -->
   <section class="sec program fade" id="program">
-    <p class="eyebrow eyebrow-under">PROGRAM</p>
     <h2 class="h2"><span class="accent-big">90分</span>で<br>楽になる一歩を<br>体験します</h2>
-    <p class="lead">当日の流れ</p>
     <ol class="prog-list">
       <li class="prog-row is-tint"><span class="prog-num">01</span><div class="prog-text"><h3>散らばり度チェック</h3><p>今の自分の状態を<br>一緒に振り返ります</p></div><img src="images/program-1.webp" width="298" height="272" alt="チェックリストに印をつける手" loading="lazy"></li>
       <li class="prog-row"><span class="prog-num">02</span><div class="prog-text"><h3>大事な情報を<br>守るために</h3><p>安心して使うための<br>ポイントをお話しします</p></div><img src="images/program-3b.webp" width="173" height="216" alt="机の上の書類" loading="lazy"></li>
@@ -144,10 +143,14 @@
     </ol>
   </section>
 
+  <!-- ===== 5.5 なぜ情報管理が必要？ ===== -->
+  <section class="sec why fade" id="why">
+    <p class="why-lead">お客様を知ることが<br><b>その方に合う対応の第一歩</b></p>
+    <p class="why-lead why-lead2">覚えてくれている安心感が<br><mark>またお願いしたい</mark>につながります</p>
+  </section>
+
   <!-- ===== 6 講師紹介 ===== -->
   <section class="sec teacher fade" id="teacher">
-    <p class="eyebrow">TEACHER</p>
-    <h2 class="h2 h2-serif">情報を整理して<br>伝わる形にする仕事</h2>
     <div class="teacher-hero">
       <img class="teacher-bg" src="images/teacher-bg.webp" width="900" height="1350" alt="白い壁にもたれて笑う講師のarisa" loading="lazy">
       <div class="teacher-over">
@@ -158,43 +161,58 @@
     </div>
   </section>
 
-  <!-- ===== 7 よくある質問 ===== -->
+  <!-- ===== 6.5 よくある質問 ===== -->
   <section class="sec faq fade" id="faq">
-    <p class="eyebrow">Q&amp;A</p>
-    <h2 class="h2 h2-big">よくある質問</h2>
-    <figure class="faq-photo"><img src="images/faq-night.webp" width="916" height="354" alt="夜の机の上のマグカップとスマホとノート" loading="lazy"><figcaption>夜の90分 耳だけの参加もOK</figcaption></figure>
-    <dl class="qa">
-      <div class="qa-row"><dt><span>Notionを使ったことが</span><span>なくても大丈夫？</span></dt><dd>大丈夫です<br>操作をすべて覚える講座ではなく<br>仕事が楽になる一歩を<br>一緒に体験する講座です</dd></div>
-      <div class="qa-row is-tint"><dt>手帳派でも参加していい？</dt><dd>歓迎です<br>手帳もスプレッドシートも<br>今の管理を振り返るところから<br>始めます</dd></div>
-      <div class="qa-row"><dt>事前の準備はある？</dt><dd>Notionのアカウントを<br>作っておいてください<br>仕事用・私生活用<br>どちらを選んでもOKです</dd></div>
-      <div class="qa-row is-tint"><dt>スマホだけでもできる？</dt><dd>参加はスマホでもできます<br>体験ワークは<br>パソコンのブラウザがおすすめです</dd></div>
-      <div class="qa-row"><dt>当日参加できなくても大丈夫？</dt><dd>アーカイブがあります<br>あとから見られます</dd></div>
-      <div class="qa-row is-tint"><dt>顔を出さないといけない？</dt><dd>耳だけの参加もOKです</dd></div>
-    </dl>
-    <p class="note">このほかの質問は<br>当日の質疑応答でもお答えします</p>
+  <div class="faq-in">
+    <h2 class="qa-head"><span class="qa-big">Q<i>&amp;</i>A</span><span class="qa-sub">よくある質問</span></h2>
+    <div class="qa">
+      <details class="qa-item"><summary class="qa-q"><span class="qa-qt">機械が苦手でも大丈夫？</span></summary><div class="qa-a">大丈夫です<br>デジタルが苦手な方に<br>向けた講座です<br>画面を見ながら<br>一緒にゆっくり進めます</div></details>
+      <details class="qa-item"><summary class="qa-q"><span class="qa-qt">スマホだけでもできる？</span></summary><div class="qa-a">参加はスマホでもできます<br>体験ワークは<br>パソコンのブラウザが<br>おすすめです</div></details>
+      <details class="qa-item"><summary class="qa-q"><span class="qa-qt"><span>当日参加できなくても</span><span>大丈夫？</span></span></summary><div class="qa-a">アーカイブがあります<br>あとから見られます</div></details>
+      <details class="qa-item"><summary class="qa-q"><span class="qa-qt">事前の準備はある？</span></summary><div class="qa-a">Zoomが見られる<br>スマホかパソコンが<br>あればOKです</div></details>
+      <details class="qa-item"><summary class="qa-q"><span class="qa-qt"><span>Notionを使ったことが</span><span>ないけど大丈夫？</span></span></summary><div class="qa-a">大丈夫です<br>操作をすべて覚える<br>講座ではなく<br>仕事が楽になる一歩を<br>一緒に体験する講座です</div></details>
+      <details class="qa-item"><summary class="qa-q"><span class="qa-qt">手帳派でも参加していい？</span></summary><div class="qa-a">歓迎です<br>手帳もスプレッドシートも<br>今の管理を振り返るところから<br>始めます</div></details>
+      <details class="qa-item"><summary class="qa-q"><span class="qa-qt">顔を出さないといけない？</span></summary><div class="qa-a">耳だけの参加もOKです</div></details>
+    </div>
+  </div>
   </section>
 
-  <!-- ===== 8 参加のしかた ===== -->
+  <!-- ===== 7 参加のしかた ===== -->
   <section class="sec cta fade" id="cta">
-    <p class="eyebrow">JOIN US</p>
-    <h2 class="h2 h2-cta">まずは90分<br>一緒に整えてみませんか</h2>
+    <p class="cta-push"><span>この機会にぜひ</span><span>あなたも一歩</span><span class="pk">踏み出してみませんか？</span></p>
     <p class="lead">ごちゃごちゃの原因を見つけて<br>仕事が楽になる一歩を<br>一緒に体験しましょう</p>
     <dl class="info">
       <div><dt>日時</dt><dd>2027年<b>1</b>月<b>15</b>日（金）<br>21:00〜22:30</dd></div>
       <div><dt>参加費</dt><dd><b class="big">無料</b></dd></div>
       <div><dt>場所</dt><dd>Zoom<small>耳だけの参加もOK</small></dd></div>
       <div><dt>アーカイブ</dt><dd>あり<small>当日見られなくても大丈夫</small></dd></div>
-      <div><dt>持ち物</dt><dd>パソコン<small>参加はスマホでもOK<br>体験ワークはパソコンがおすすめ</small>Notionのアカウント<small>事前に作っておいてください</small></dd></div>
+      <div><dt>持ち物</dt><dd>パソコン<small>参加はスマホでもOK<br><span>体験ワークは</span><span>パソコンがおすすめ</span></small></dd></div>
       <div class="is-gift"><dt>参加者限定</dt><dd><span><em>4大特典</em>を</span><span>プレゼント</span></dd></div>
     </dl>
-    <div class="cta-steps">
-      <p class="cta-steps-title">参加のしかた</p>
-      <ol>
-        <li><span class="n">1</span><span>公式LINEを友だち追加</span></li>
-        <li><span class="n">2</span><span>メニューの講座のボタンをタップ</span></li>
-        <li><span class="n">3</span><span>Zoomのリンクが届きます</span></li>
+    <div class="steps2">
+      <p class="steps2-lead"><span>まずは公式LINEを</span><span><b>友だち追加</b>してください</span></p>
+      <a class="fv3-btn btn-line js-line" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener"><span>公式LINEを友だち追加</span></a>
+      <span class="steps2-arrow" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p class="steps2-pill">友だち追加のあと</p>
+      <ol class="steps3">
+        <li>
+          <span class="s3-num"><small>step</small>01</span>
+          <p class="s3-txt"><span>メニューの</span><span>講座ボタンを</span><span>タップ</span></p>
+          <span class="s3-ill" aria-hidden="true"><svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="10" width="40" height="76" rx="7"/><path d="M52 16h12"/><rect x="44" y="58" width="28" height="12" rx="3"/><path d="M48 26h20M48 34h20M48 42h14"/><path d="M84 88V70a5 5 0 0 1 10 0v-6a5 5 0 0 1 10 0v24"/><path d="M84 74l-6-4a5 5 0 0 0-6 7l12 15"/><path d="M78 52l-4-4M90 48v-6M100 52l4-4"/></svg></span>
+        </li>
+        <li>
+          <span class="s3-num"><small>step</small>02</span>
+          <p class="s3-txt"><span>Zoomの</span><span>リンクが</span><span>届きます</span></p>
+          <span class="s3-ill" aria-hidden="true"><svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 22h62a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H48l-14 12V68H22a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z"/><rect x="30" y="34" width="24" height="18" rx="4"/><path d="M54 40l12-6v18l-12-6"/><path d="M72 40h8M72 47h8"/><path d="M96 20l4-6M104 28l6-2M100 10v-2"/></svg></span>
+        </li>
+        <li>
+          <span class="s3-num"><small>step</small>03</span>
+          <p class="s3-txt"><span>当日は</span><span>リンクを</span><span>開くだけ</span></p>
+          <span class="s3-ill" aria-hidden="true"><svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="18" width="72" height="48" rx="4"/><path d="M14 74h92l-6 8H20z"/><circle cx="60" cy="36" r="8"/><path d="M46 60c2-8 8-12 14-12s12 4 14 12"/><path d="M84 10l3-5M92 16l5-2"/></svg></span>
+        </li>
       </ol>
     </div>
+    <h2 class="h2 h2-cta">まずは90分<br>一緒に整えてみませんか</h2>
     <div class="cta-hero">
       <figure class="cta-hero-photo"><img src="images/cta-typing.webp" width="900" height="618" alt="植物のそばでノートPCを打つarisaの手元" loading="lazy"></figure>
       <ul class="fv3-badges">
@@ -207,9 +225,10 @@
     </div>
   </section>
 
+
   <aside class="consult">
     <p class="consult-lead">講座を待たずに相談したい方へ</p>
-    <a class="consult-link" href="https://arisa-notion.vercel.app/notion.html" target="_blank" rel="noopener">構築代行はこちら</a>
+    <a class="consult-link" href="https://arisa-notion.vercel.app/notion.html" target="_blank" rel="noopener"><span>構築代行はこちら</span></a>
   </aside>
 
   <footer class="foot">
@@ -219,9 +238,9 @@
 
 <a class="sticky js-line" href="https://lin.ee/vj0TIVS" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
   <span class="sticky-date">1/15（金）21:00〜 無料</span>
-  <span class="sticky-label">Zoomリンクを受け取る</span>
+  <span class="sticky-label">講座参加はこちら</span>
 </a>
 
-<script src="main.js?v=4"></script>
+<script src="main.js?v=7"></script>
 </body>
 </html>
