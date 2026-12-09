@@ -1220,3 +1220,14 @@ h3 { font-weight: 400; font-size: 19px; line-height: 1.5; letter-spacing: .04em;
 /* 日時・場所・アーカイブ：1行に並べる（入らない幅だけ まとまりごと次の行へ） */
 .info-time { margin-left: 0; }
 .info dd small, .info dd small:last-child { display: inline-block; margin: 0; }
+
+/* 「友だち追加のあと」：ボタンと見分けがつくよう 塗りをやめて両側に細い線の見出しに */
+.steps2-pill {
+  display: flex; align-items: center; gap: 12px;
+  padding: 0; border-radius: 0; background: none;
+  color: #8A6A5E; font-size: 15px; font-weight: 500; letter-spacing: .14em;
+}
+.steps2-pill::before, .steps2-pill::after {
+  content: ""; position: static; transform: none;
+  width: 28px; height: 1px; border: 0; background: #C9AFA3;
+}
