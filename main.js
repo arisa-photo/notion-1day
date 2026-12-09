@@ -70,3 +70,15 @@
     draw();
   }
 })();
+
+// 「この機会にぜひ」「まずは90分」をぼかしからピントを合わせて出す
+const focusEls = document.querySelectorAll('.cta-push, .h2-cta');
+if (focusEls.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('js-focus');
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); cio.unobserve(e.target); }
+    });
+  }, { threshold: 0.5 });
+  focusEls.forEach((el) => cio.observe(el));
+}

@@ -1101,3 +1101,61 @@ h3 { font-weight: 400; font-size: 19px; line-height: 1.5; letter-spacing: .04em;
 .demo .flow li:first-child { padding-top: 6px; }
 .demo .flow li:last-child { padding-bottom: 6px; }
 .demo .flow { margin-bottom: 28px; }
+
+/* 矢印とカードの間を半分に（74px→37px） */
+.pain + .care { padding-top: 3px; }
+
+/* 問いの一覧と「90分で」の間を半分に（128px→64px） */
+.ask + .program { padding-top: 8px; }
+
+/* 「またお願いしたい」の下線：左から右へ引く */
+.why-lead2 mark {
+  background: linear-gradient(transparent 62%, #F0CFC6 62%) no-repeat left bottom / 0% 100%;
+  transition: background-size .8s cubic-bezier(.25,.6,.3,1);
+}
+@media (hover: hover) {
+  .why-lead2 mark:hover, .why-lead2:hover mark { background-size: 100% 100%; }
+}
+/* スマホ（カーソルなし）は画面に入ったら引く */
+@media (hover: none) {
+  .why.is-in .why-lead2 mark { background-size: 100% 100%; transition-delay: .6s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .why-lead2 mark { background-size: 100% 100%; transition: none; }
+}
+
+/* 「この機会にぜひ」ぼかしと広い字間から1.3秒でピントが合う */
+.cta { overflow-x: clip; }
+.js-focus .cta-push > span {
+  filter: blur(10px); opacity: 0; letter-spacing: .35em;
+  transition: filter 1.3s cubic-bezier(.25,.6,.3,1), opacity 1.3s cubic-bezier(.25,.6,.3,1), letter-spacing 1.3s cubic-bezier(.25,.6,.3,1);
+}
+.js-focus .cta-push.is-in > span { filter: blur(0); opacity: 1; letter-spacing: normal; }
+.js-focus .cta-push.is-in > span:nth-child(2) { transition-delay: .15s; }
+.js-focus .cta-push.is-in > span:nth-child(3) { transition-delay: .3s; }
+
+/* 友だち追加のあと：文と絵のあいだを詰める */
+.steps3 { width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+.steps3 li { grid-template-columns: clamp(64px, 19vw, 80px) minmax(0, 7.2em) clamp(92px, 28vw, 120px); }
+
+/* 「まずは90分」も同じくピントを合わせて出す */
+.js-focus .h2-cta {
+  filter: blur(10px); opacity: 0; letter-spacing: .35em;
+  transition: filter 1.3s cubic-bezier(.25,.6,.3,1), opacity 1.3s cubic-bezier(.25,.6,.3,1), letter-spacing 1.3s cubic-bezier(.25,.6,.3,1);
+}
+.js-focus .h2-cta.is-in { filter: blur(0); opacity: 1; letter-spacing: .05em; }
+
+/* 友だち追加のあと：文を2行にまとめる */
+.s3-txt span { white-space: nowrap; }
+.steps3 li { grid-template-columns: clamp(64px, 19vw, 80px) minmax(0, 7.6em) clamp(92px, 28vw, 120px); }
+@media (max-width: 360px) {
+  .s3-txt { font-size: 13px; letter-spacing: .02em; }
+  .steps3 li { grid-template-columns: 64px minmax(0, 7.6em) 84px; gap: 8px; }
+}
+@media (min-width: 361px) { .steps3 li { grid-template-columns: clamp(64px, 19vw, 80px) minmax(0, 7.9em) clamp(92px, 28vw, 120px); } }
+
+/* 「Zoomリンクを受け取る」をスマホでも1行に */
+.cta-hero .fv3-btn span { white-space: nowrap; }
+@media (max-width: 480px) {
+  .cta-hero .fv3-btn span { font-size: clamp(15px, 4.6vw, 18px); letter-spacing: .06em; }
+}
