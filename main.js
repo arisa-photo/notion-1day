@@ -82,3 +82,104 @@ if (focusEls.length && 'IntersectionObserver' in window && !matchMedia('(prefers
   }, { threshold: 0.5 });
   focusEls.forEach((el) => cio.observe(el));
 }
+
+// FAQ：開くときも閉じるときも 高さをなめらかに伸び縮みさせる
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
+  document.documentElement.classList.add('js-qa');
+  const ease = 'cubic-bezier(.25,.6,.3,1)';
+  document.querySelectorAll('.qa-item').forEach((d) => {
+    const s = d.querySelector('summary');
+    const a = d.querySelector('.qa-a');
+    if (!s || !a) return;
+    let anim = null;
+    s.addEventListener('click', (e) => {
+      e.preventDefault();
+      const start = d.offsetHeight;
+      if (anim) { const a0 = anim; anim = null; a0.cancel(); }
+      const closing = d.open && !d.classList.contains('is-closing');
+      if (closing) {
+        d.classList.add('is-closing');
+        const end = s.offsetHeight + (d.offsetHeight - d.clientHeight);
+        a.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, easing: ease });
+        anim = d.animate([{ height: start + 'px' }, { height: end + 'px' }], { duration: 400, easing: ease });
+        const me = anim; const done = () => { if (anim !== me) return; d.open = false; d.classList.remove('is-closing'); anim = null; };
+        anim.onfinish = done; setTimeout(done, 450);
+      } else {
+        d.classList.remove('is-closing');
+        d.open = true;
+        const end = d.offsetHeight;
+        a.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: ease });
+        anim = d.animate([{ height: start + 'px' }, { height: end + 'px' }], { duration: 450, easing: ease });
+        anim.onfinish = () => { anim = null; };
+      }
+    });
+  });
+})();
+
+// 2番「必要な情報を…」：画面に入ったら左から右へスライドして出す
+const slideEls = document.querySelectorAll('.base-key');
+if (slideEls.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('js-slide');
+  const sio = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); sio.unobserve(e.target); }
+    });
+  }, { threshold: 0.4 });
+  slideEls.forEach((el) => sio.observe(el));
+}
+
+// 2番：見出し・3つの枠・文を スクロールに合わせて1つずつふわっと出す
+const sfEls = document.querySelectorAll('#base .h2, #base .base-list li, #base .base-text');
+if (sfEls.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('js-scrollfade');
+  const fio = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); fio.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  sfEls.forEach((el) => fio.observe(el));
+}
+
+// 3番の時間：画面に入ったら0から数えて確定の数字で止める
+const countBox = document.querySelector('.pain-time');
+if (countBox && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const nums = [...countBox.querySelectorAll('.pt-count')];
+  // 桁が増えても横に揺れないよう 最後の数字の幅を先に確保する
+  nums.forEach((el) => { el.style.minWidth = el.dataset.to.length + 'ch'; el.textContent = '0'; });
+  const run = (el, delay) => {
+    const to = +el.dataset.to, dur = 1400;
+    setTimeout(() => {
+      const t0 = performance.now();
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / dur);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, delay);
+  };
+  const nio = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { nums.forEach((el, i) => run(el, i * 250)); nio.disconnect(); }
+  }, { threshold: 0.6 });
+  nio.observe(countBox);
+}
+
+// 7番の下のスクロールの印：画面の中を進むほど丸が線の下へ動く
+const cue = document.querySelector('.scroll-cue');
+if (cue) {
+  const dot = cue.querySelector('.sc-line');
+  const upd = () => {
+    const r = dot.getBoundingClientRect(), vh = innerHeight;
+    // 線が画面の下から8割の位置に来たら動き始め 4割の位置で下まで着く
+    const p = Math.min(1, Math.max(0, (vh * 0.8 - r.top) / (vh * 0.4)));
+    cue.style.setProperty('--sc', p.toFixed(3));
+  };
+  addEventListener('scroll', upd, { passive: true });
+  addEventListener('resize', upd);
+  upd();
+  cue.addEventListener('click', (e) => {
+    const t = document.querySelector('#intro');
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  });
+}
