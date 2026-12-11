@@ -4,9 +4,11 @@
   const cta = document.querySelector('#cta');
   let fvVisible = true;
   let ctaVisible = false;
+  const last = document.querySelector('#last');
+  let lastVisible = false;
 
   const update = () => {
-    const show = !fvVisible && !ctaVisible;
+    const show = !fvVisible && !ctaVisible && !lastVisible;
     sticky.classList.toggle('is-show', show);
     sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
     sticky.tabIndex = show ? 0 : -1;
@@ -15,6 +17,7 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => { fvVisible = e.isIntersecting; update(); }).observe(fv);
     new IntersectionObserver(([e]) => { ctaVisible = e.isIntersecting; update(); }, { rootMargin: '0px 0px -20% 0px' }).observe(cta);
+    if (last) new IntersectionObserver(([e]) => { lastVisible = e.isIntersecting; update(); }, { rootMargin: '0px 0px -35% 0px' }).observe(last);
 
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
@@ -183,3 +186,12 @@ if (cue) {
     if (t) { e.preventDefault(); t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
   });
 }
+
+// 3番の見出し：画面に入ったら下線を左から右へ伸ばす
+(function () {
+  const h = document.querySelector('#pain .h2-pain');
+  if (!h || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js-ulgrow');
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { h.classList.add('is-drawn'); io.disconnect(); } }, { threshold: 0.6 });
+  io.observe(h);
+})();
