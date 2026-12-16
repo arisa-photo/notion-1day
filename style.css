@@ -1836,3 +1836,80 @@ h3 { font-weight: 400; font-size: 19px; line-height: 1.5; letter-spacing: .04em;
 #demo .h2-demo .demo-ill { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 108px; height: auto; pointer-events: none; }
 #demo .h2-demo { padding-right: 134px; }
 #demo .h2-demo .demo-ill { width: 130px; }
+/* セクションの区切りで白いすき間が見えないよう、背景は動かさず中身だけふわっと出す（12/11） */
+section.fade { opacity: 1; transform: none; transition: none; }
+section.fade > * { opacity: 0; translate: 0 16px; transition: opacity .8s ease, translate .8s ease; }
+section.fade.is-in > * { opacity: 1; translate: none; }
+.js-scrollfade #base.fade > * { opacity: 1; translate: none; }
+@media (prefers-reduced-motion: reduce) { section.fade > * { opacity: 1; translate: none; transition: none; } }
+/* 6番の見出しを大きく（12/11） */
+#demo .h2-demo { font-size: clamp(24px, 7.2vw, 34px); }
+@media (max-width: 360px) {
+  #demo .h2-demo { padding-right: 100px; font-size: 21px; }
+  #demo .h2-demo .demo-ill { width: 96px; }
+}
+/* 7番の下：SCROLLの所から背景を白に（12/12） */
+#but { padding-bottom: 28px; }
+.cue-band { background: var(--paper); padding: 20px 0 0; }
+.cue-band .scroll-cue { margin-top: 0; }
+/* ボタンのホバー色：くすんだ色をやめ、少し濃いピンクに（12/12） */
+.fv3-btn::before { background: linear-gradient(180deg, #F097A4 0%, #E2707F 100%); }
+/* 「＼情報管理の仕組みが整っていないと・・・／」を1行に（12/12） */
+.ns-head { white-space: nowrap; font-size: min(20px, calc((100vw - 48px) / 21.5)); letter-spacing: 0; }
+.ns-head .ns-sl { margin: 0 .15em; }
+/* 「便利なアプリを取り入れる」を2行に（12/12） */
+.ns-tag { gap: 5px; padding-right: 18px; letter-spacing: 0; }
+/* 最後のセクション：見出しの下に写真の上部分を横いっぱいに（12/12） */
+#last .last-photo { margin: 28px calc(-1 * var(--pad)) 32px; line-height: 0; }
+#last .last-photo img { display: block; width: 100%; aspect-ratio: 20 / 9; height: auto; object-fit: cover; }
+#last .last-photo img { aspect-ratio: 16 / 9; }
+#last .last-photo img { aspect-ratio: 5 / 3; }
+/* 最後の「無料講座に参加する」も、Zoomのボタンと同じ波紋の動きに（12/12） */
+#last .fv3-btn { animation: btn-ripple 2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { #last .fv3-btn { animation: none; } }
+/* ファーストビューの「講座参加はこちら」にも同じ波紋を（12/12） */
+#fv .fv3-btn { animation: btn-ripple 2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { #fv .fv3-btn { animation: none; } }
+/* 講師の写真：下の端に1pxの線が残らないよう、白のぼかしを少し下まで伸ばす（12/12） */
+#teacher .teacher-hero { overflow: hidden; }
+#teacher .teacher-hero::before { bottom: -2px; background: linear-gradient(rgba(255,255,255,0) 0%, rgba(255,255,255,.65) 50%, #fff 88%, #fff 100%); }
+#teacher .teacher-hero .teacher-bg { clip-path: inset(0 0 4px 0); }
+/* 「＼情報管理の仕組みが整っていないと・・・／」をスマホで必ず1行・13px以上に（12/16） */
+@media (max-width: 767px) {
+  .ns-head { margin-left: -10px; margin-right: -10px; font-size: min(20px, calc((100vw - 28px) / 21.5)); }
+  .ns-head > span { display: inline; }
+}
+/* ピンクの矢印の列を少し狭く・文字を1段小さく（12/16） */
+.ns-list li { grid-template-columns: 47% 1fr; }
+.ns-tag { font-size: 13px; min-height: 70px; }
+@media (min-width: 600px) {
+  .ns-list li { grid-template-columns: 210px 1fr; }
+  .ns-tag { font-size: 14px; }
+}
+@media (max-width: 360px) {
+  .ns-list li { grid-template-columns: 50% 1fr; }
+}
+/* 右の列：ふつうの文は1行・ピンクの文は2行に固定（12/16） */
+.ns-res { white-space: nowrap; }
+.ns-res > span { display: inline; }
+.ns-res b span { display: block; }
+.ns-list li { grid-template-columns: minmax(0, 1fr) auto; }
+@media (max-width: 599px) {
+  .ns-box { margin-left: -12px; margin-right: -12px; padding-left: 14px; padding-right: 14px; }
+  .ns-list li { gap: 10px; }
+  .ns-tag svg { display: none; }
+  .ns-tag { padding-right: 18px; }
+  .ns-res { font-size: 13px; letter-spacing: 0; }
+  .ns-res b { font-size: min(15.5px, calc((100vw - 28px) / 22)); letter-spacing: 0; }
+}
+/* 3段とも左右の幅をそろえる（いちばん長い文に合わせる） */
+.ns-list { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.ns-list li { grid-column: 1 / -1; grid-template-columns: subgrid; }
+@media (max-width: 360px) {
+  .ns-tag { padding-left: 7px; padding-right: 14px; }
+}
+/* 内容カード（POINT 01〜）：文字とPOINTの札を中央揃えに（12/16） */
+.prog-row .prog-num { align-self: center; }
+.prog-row .prog-text { text-align: center; }
+/* 講師紹介：写真の横の文の行間を少し詰める（12/16） */
+#teacher .t-side { line-height: 1.6; }
