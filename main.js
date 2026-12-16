@@ -195,3 +195,13 @@ if (cue) {
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { h.classList.add('is-drawn'); io.disconnect(); } }, { threshold: 0.6 });
   io.observe(h);
 })();
+
+// 参加のしかた：写真・3つの丸・「講座の」・ボタンを、画面に入ったら順に出す（12/16）
+const ctaHero = document.querySelector('.cta-hero');
+if (ctaHero && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('js-ctahero');
+  const hio = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { ctaHero.classList.add('is-on'); hio.disconnect(); }
+  }, { threshold: 0.25 });
+  hio.observe(ctaHero);
+}
