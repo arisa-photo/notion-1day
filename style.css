@@ -1943,3 +1943,22 @@ section.fade.is-in > * { opacity: 1; translate: none; }
           mask-image: linear-gradient(to bottom, transparent 0, #000 160px);
 }
 #teacher .t-side { font-size: 13px; }
+/* 画面下の固定ボタン：カーソルを合わせたら、ほかのボタンと同じ濃いピンクに（12/16） */
+.sticky { isolation: isolate; }
+.sticky::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: linear-gradient(180deg, #F097A4 0%, #E2707F 100%);
+  opacity: 0; transition: opacity .3s ease;
+}
+@media (hover: hover) { .sticky:hover::before { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sticky::before { transition: none; } }
+/* 6番の見出しの下線を2倍の太さに（12/16） */
+.benefits h3 span { background-size: 100% 8px; background-position: 0 92%; }
+/* 講師写真の下のぼかしを狭く（45%→25%）（12/16） */
+#teacher .teacher-hero::before { height: 25%; }
+/* 講師紹介の見出しを1.5倍に（12/16） */
+#teacher .teacher-hero .h2-teacher { font-size: clamp(31.5px, 9.3vw, 42px); line-height: 1.45; }
+/* 見出しを大きくした分、名前を下げる */
+#teacher .teacher-over { padding-top: calc(40px + clamp(31.5px, 9.3vw, 42px) * 2.9 + 22px); }
+/* 「arisa」を写真の頭の高さにそろえる（12/16） */
+#teacher .teacher-over { padding-top: calc(40px + clamp(31.5px, 9.3vw, 42px) * 2.9 + 52px); }
