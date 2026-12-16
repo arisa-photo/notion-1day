@@ -1913,3 +1913,9 @@ section.fade.is-in > * { opacity: 1; translate: none; }
 .prog-row .prog-text { text-align: center; }
 /* 講師紹介：写真の横の文の行間を少し詰める（12/16） */
 #teacher .t-side { line-height: 1.6; }
+/* スマホでも矢印のアイコンを出す（12/16） */
+@media (max-width: 599px) {
+  .ns-tag svg { display: block; width: 20px; height: 20px; }
+  .ns-tag { gap: 5px; padding-left: 8px; }
+}
+@media (max-width: 360px) { .ns-tag svg { display: none; } }
