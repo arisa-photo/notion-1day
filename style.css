@@ -2019,3 +2019,6 @@ section.fade.is-in > * { opacity: 1; translate: none; }
 /* 「そんな方にこそ…」の背景は白（イラストの下で白へ）（12/17） */
 #but .but-key { margin-top: 80px; }
 #but { background: linear-gradient(to bottom, #fff 0, #fff 150px, var(--beige) 220px, var(--beige) calc(100% - 190px), #fff calc(100% - 108px), #fff 100%); }
+/* 講師：足した2つの段落にも同じ順に出る動きを（12/17） */
+.js-teacher .teacher-hero.is-in .teacher-over > :nth-child(5) { transition-delay: 2.3s; }
+.js-teacher .teacher-hero.is-in .teacher-over > :nth-child(6) { transition-delay: 2.7s; }
