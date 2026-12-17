@@ -1967,3 +1967,43 @@ section.fade.is-in > * { opacity: 1; translate: none; }
 #fv.fv3 { padding-bottom: 24px; }
 /* 講師：広い画面で見出しが頭にかぶらないよう、写真の見せる位置を上へ（12/17） */
 @media (min-width: 500px) { #teacher .teacher-bg { object-position: 30% 30%; } }
+/* お客様の声（12/17） */
+#voice { padding: 64px var(--pad); }
+#voice .v-head { text-align: center; margin: 0 0 32px; font-weight: 300; }
+#voice .v-head .big { display: block; font-family: var(--latin); font-size: 44px; line-height: 1; color: var(--accent); letter-spacing: .04em; }
+#voice .v-head .sub { display: block; margin-top: 10px; font-family: var(--serif); font-size: 16px; letter-spacing: .12em; }
+#voice .v-list { list-style: none; margin: 0 auto; padding: 0; max-width: 520px; display: grid; gap: 26px; }
+#voice .v-list li { display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: start; }
+#voice .v-list li:nth-child(even) { grid-template-columns: 1fr 76px; }
+#voice .v-list li:nth-child(even) .face { order: 2; }
+#voice .face { margin: 0; text-align: center; font-size: 13px; color: var(--gray); line-height: 1.5; }
+#voice .face small { font-size: 13px; }
+#voice .face i { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 6px; border-radius: 50%; overflow: hidden; background: #fff; border: 1px solid var(--line); }
+#voice .face i img { display: block; width: 86%; height: auto; margin-top: 18%; }
+#voice .bub { position: relative; border: 1px solid var(--accent); border-radius: 14px; padding: 16px 18px; background: #fff; }
+#voice .bub::before { content: ""; position: absolute; top: 22px; left: -7px; width: 12px; height: 12px; background: #fff; border-left: 1px solid var(--accent); border-bottom: 1px solid var(--accent); transform: rotate(45deg); }
+#voice .v-list li:nth-child(even) .bub::before { left: auto; right: -7px; transform: rotate(-135deg); }
+#voice .bub p { margin: 0; }
+#voice .ba + .body, #voice .ba + .lead { margin-top: 6px; }
+#voice .lead + .body { margin-top: 10px; }
+#voice .body + .ba { display: block; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+#voice .bl { display: inline-flex; align-items: baseline; gap: 8px; padding: 4px 14px 5px; border-radius: 999px; font-size: 14px; font-weight: 500; letter-spacing: .06em; color: #fff; background: #9A918A; }
+#voice .bl em { font-style: normal; font-family: var(--latin); font-size: 18px; font-weight: 500; letter-spacing: .04em; line-height: 1; }
+#voice .bl.af { background: #EE8796; }
+#voice .lead { font-family: var(--serif); font-size: 17px; line-height: 1.6; color: var(--accent); }
+#voice .lead.time { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+#voice .lead .tl { font-size: 13px; color: var(--gray); font-family: var(--sans); }
+#voice .lead .ar { color: var(--accent); }
+#voice .lead b { font-weight: 400; font-size: 24px; color: #EE8796; }
+#voice .body { font-size: 15px; line-height: 1.9; color: var(--ink); }
+#voice .lead span, #voice .body span { display: inline-block; }
+#voice u { text-decoration: none; background: linear-gradient(rgba(238,135,150,.45), rgba(238,135,150,.45)) no-repeat 0 88% / 100% 4px; }
+/* 講師：2つの枠にチェックマーク（12/17） */
+.t-points li { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.t-points li::before { content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.2l3 3 6-6.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.t-points .tp-tx { display: block; }
+.t-points .tp-tx > span { display: inline-block; }
+/* チェックを白い丸＋ブラウンの線に（12/17） */
+.t-points li::before { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.2l3 3 6-6.4' fill='none' stroke='%23A27B5C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+/* お客様の声：導入後の一文を読みやすく（12/17） */
+#voice .lead { color: #3B3431; font-weight: 500; }
