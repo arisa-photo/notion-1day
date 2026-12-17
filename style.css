@@ -1962,3 +1962,8 @@ section.fade.is-in > * { opacity: 1; translate: none; }
 #teacher .teacher-over { padding-top: calc(40px + clamp(31.5px, 9.3vw, 42px) * 2.9 + 22px); }
 /* 「arisa」を写真の頭の高さにそろえる（12/16） */
 #teacher .teacher-over { padding-top: calc(40px + clamp(31.5px, 9.3vw, 42px) * 2.9 + 52px); }
+/* FV：特典の枠を外したので、ボタンの上下の余白をそろえる（12/16） */
+#fv .fv3-btn { margin-top: 24px; }
+#fv.fv3 { padding-bottom: 24px; }
+/* 講師：広い画面で見出しが頭にかぶらないよう、写真の見せる位置を上へ（12/17） */
+@media (min-width: 500px) { #teacher .teacher-bg { object-position: 30% 30%; } }
