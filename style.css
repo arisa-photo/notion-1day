@@ -2007,3 +2007,15 @@ section.fade.is-in > * { opacity: 1; translate: none; }
 .t-points li::before { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.2l3 3 6-6.4' fill='none' stroke='%23A27B5C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
 /* お客様の声：導入後の一文を読みやすく（12/17） */
 #voice .lead { color: #3B3431; font-weight: 500; }
+/* 講師：スマホで写真横の文の折り返しを整える（12/17） */
+@media (max-width: 420px) { #teacher .t-side { letter-spacing: 0; } }
+/* よくある質問→最後：ベージュから白へなめらかに（12/17） */
+#faq { background: linear-gradient(to bottom, var(--beige) 0, var(--beige) calc(100% - 110px), #fff 100%); }
+/* 「整理した方がいいのは…」：上下とも白となめらかにつなぐ（12/17） */
+#but { background: linear-gradient(to bottom, #fff 0, var(--beige) 100px, var(--beige) calc(100% - 100px), #fff 100%); }
+/* 見出しまでは白、見出しの下からベージュへ（12/17） */
+#but { background: linear-gradient(to bottom, #fff 0, #fff 150px, var(--beige) 220px, var(--beige) calc(100% - 100px), #fff 100%); }
+#but .but-list { margin-top: 80px; }
+/* 「そんな方にこそ…」の背景は白（イラストの下で白へ）（12/17） */
+#but .but-key { margin-top: 80px; }
+#but { background: linear-gradient(to bottom, #fff 0, #fff 150px, var(--beige) 220px, var(--beige) calc(100% - 190px), #fff calc(100% - 108px), #fff 100%); }
