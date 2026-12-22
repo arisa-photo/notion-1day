@@ -2022,3 +2022,12 @@ section.fade.is-in > * { opacity: 1; translate: none; }
 /* 講師：足した2つの段落にも同じ順に出る動きを（12/17） */
 .js-teacher .teacher-hero.is-in .teacher-over > :nth-child(5) { transition-delay: 2.3s; }
 .js-teacher .teacher-hero.is-in .teacher-over > :nth-child(6) { transition-delay: 2.7s; }
+/* 特典4：20%OFFを目立たせる（12/22） */
+.gift6-main .g-off { font-family: var(--serif); font-weight: 600; color: var(--pink); font-size: 1.15em; margin: 0 .1em; }
+/* 特典4：教材と作成代行の条件（12/22） */
+.g-cond { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.g-cond li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; font-size: 13px; line-height: 1.5; color: var(--ink); }
+.g-cond b { flex: none; padding: 0 6px; border-radius: 3px; font-weight: 500; font-size: 13px; color: #fff; background: #B8988A; }
+.g-cond span { display: inline-block; }
+.gift6 .g-cond li { border: 0; border-radius: 0; margin: 0; padding: 0; background: none; }
+.gift6 .g-cond li + li { margin-top: 0; }
