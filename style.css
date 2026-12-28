@@ -2031,3 +2031,11 @@ section.fade.is-in > * { opacity: 1; translate: none; }
 .g-cond span { display: inline-block; }
 .gift6 .g-cond li { border: 0; border-radius: 0; margin: 0; padding: 0; background: none; }
 .gift6 .g-cond li + li { margin-top: 0; }
+/* 「もし…つながったら？」のイラストを電球の絵に（12/28）。全身なので上へ伸ばす */
+#demo .h2-demo .demo-ill { top: auto; bottom: 0; transform: none; width: auto; height: 194px; }
+@media (max-width: 480px) { #demo .h2-demo .demo-ill { height: 184px; } }
+@media (max-width: 360px) { #demo .h2-demo .demo-ill { height: 160px; } }
+/* 「仮に毎日15分」の上のイラストを差し替え（12/28）。横長なので幅を広げる */
+.pain-voice .pain-ill { width: min(70%, 224px); height: auto; margin-left: auto; margin-right: auto; }
+/* 「整理した方がいいのは…」のイラストを差し替え（12/28）。全身なので高さで決める */
+#but .but-ill { width: auto; height: 270px; }
